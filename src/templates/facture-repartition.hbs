@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Facture </title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 20px;
+    }
+    h1, h3{
+      text-align: center;
+      color: #333;
+    }
+     .info {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 40px;
+      margin-bottom: 20px;
+      padding: 15px 20px;
+      background-color: #f0f8ff;
+      border: 1px solid #b0c4de;
+      border-radius: 8px;
+    }
+ 
+    .info .left,
+    .info .right {
+      width: 48%;
+    }
+ 
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+    }
+    th, td {
+      border: 1px solid #888;
+      padding: 8px;
+      text-align: center;
+    }
+    th {
+      background-color: #d3f9d8;
+    }
+    td {
+      background-color: #f7f7f7;
+    }
+ 
+    td:first-child {
+      text-align: left;
+      padding-left: 10px;
+    }
+  </style>
+</head>
+<body>
+  <h1> Facture du mois de {{ mois}}</h1>
+  <h3>Période du {{ dateFacture }} au {{ dateFin }}</h3>
+
+  <div class="info">
+    <div class="left">
+      <p><strong>Montant de la Facture :</strong> {{montantFacture}} FCFA</p>
+      <p><strong>Consommation Totale :</strong> {{totalConsommation}} kWh</p>
+ 
+    </div>
+    <div class="right">
+       <p><strong>Prix Unitaire :</strong> {{prixUnitaire}} FCFA</p>
+      <p><strong> Frais de transaction:  {{ montantFrais }} (2 % du montant de la Facture</strong>)</p>
+    </div>
+   
+   
+     
+ 
+  </div>
+ 
+  <table>
+    <thead>
+      <tr>
+        <th>Locataire</th>
+        <th>Consommation</th>
+        <th>Montant à payer</th>
+      </tr>
+    </thead>
+    <tbody>
+      {{#each repartition}}
+      <tr>
+        <td>{{nom}}</td>
+        <td>{{consommation}}</td>
+        <td>{{montantapayer}}</td>
+      </tr>
+      {{/each}}
+    </tbody>
+  </table>
+</body>
+</html>
+ 
